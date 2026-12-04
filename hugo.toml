@@ -1,6 +1,6 @@
 baseURL = 'https://chaihuu.github.io/'
 locale = 'zh-CN'
-title = 'chaihuu 的博客'
+title = '柴胡的文档站'
 theme = 'hugo-theme-reimu'
 
 defaultContentLanguage = 'zh-CN'

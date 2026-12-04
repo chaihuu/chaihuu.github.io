@@ -32,7 +32,7 @@ timeFormat: "2006-01-02 15:04:05"
 
 author: chaihuu
 email:
-description: "欢迎来到我的博客"
+description: "欢迎来到柴胡的文档站"
 # subtitle: "少女祈祷中..."
 subtitle:
   typing:
@@ -51,7 +51,7 @@ subtitle:
     showCursor: true            # 是否显示闪烁的字符
     cursorChar: "|"             # 字符
     smartBackspace: false       # 智能退格，只删除不同的部分
-  text: "欢迎来到我的博客"        # 当 typing.enable = false 时使用
+  text: "欢迎来到柴胡的文档站"        # 当 typing.enable = false 时使用
 
 banner: "images/banner.webp"
 # You can also write it in the form of the following url
