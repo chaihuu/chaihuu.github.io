@@ -1,1 +1,0 @@
-[{"objectID":"eeb10ed701db1df467ea9448b7496a46355bd5ae","permalink":"/post/hello-reimu/","title":"Hello Reimu","content":"\r欢迎\r这是我的第一篇文章，博客使用 Hugo 和 Reimu 主题搭建。\n关于 Hugo\rHugo 是一个用 Go 语言编写的静态网站生成器，构建速度非常快。\nhugo new post/my-first-post.md hugo server Happy blogging!\n","date":"2026-12-04 18:11:35","updated":"2026-12-04 18:11:35"}]
