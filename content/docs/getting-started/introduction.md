@@ -5,7 +5,7 @@ date: 2026-12-04
 lastmod: 2026-12-04
 weight: 10
 type: docs
-tags: ["入门", "概览"]
+tags: ["beginner", "overview"]
 difficulty: "beginner"
 status: "stable"
 toc: true

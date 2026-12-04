@@ -7,3 +7,6 @@
 # 绯荤粺鏂囦欢
 .DS_Store
 Thumbs.db
+
+# 本地工具目录
+/.workbuddy/

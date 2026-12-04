@@ -5,7 +5,7 @@ date: 2026-12-04
 lastmod: 2026-12-04
 weight: 10
 type: docs
-tags: ["写作", "规范"]
+tags: ["writing", "standards"]
 difficulty: "beginner"
 status: "stable"
 toc: true

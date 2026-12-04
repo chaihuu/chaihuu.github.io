@@ -1,0 +1,33 @@
+{{- /*
+  顶栏公告条
+  配置：hugo.toml [params.announcement]
+    enable / text / link / link_text
+  关闭状态保存在 localStorage，刷新后不再显示。
+*/ -}}
+{{- $a := .Site.Params.announcement -}}
+{{- if $a.enable -}}
+<div class="announcement-bar" id="announcement-bar" role="region" aria-label="站点公告">
+  <div class="announcement-inner">
+    <p class="announcement-text">
+      {{- $a.text -}}
+      {{- with $a.link }}
+      <a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ $a.link_text | default "详情" }}</a>
+      {{- end -}}
+    </p>
+    <button type="button" class="announcement-close" aria-label="关闭公告">&times;</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'announcement-dismissed';
+  var bar = document.getElementById('announcement-bar');
+  if (!bar) return;
+  try { if (localStorage.getItem(KEY)) { bar.hidden = true; return; } } catch (e) {}
+  var btn = bar.querySelector('.announcement-close');
+  if (btn) btn.addEventListener('click', function () {
+    bar.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+})();
+</script>
+{{- end -}}

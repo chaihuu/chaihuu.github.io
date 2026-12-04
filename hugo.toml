@@ -4,7 +4,7 @@
 # ============================================================
 
 title = "柴胡的文档站"
-baseURL = "https://chaihuu.github.io/"
+baseURL = "https://blue-sky.eu.org/"
 theme = "FixIt"
 
 # 语言
@@ -21,7 +21,7 @@ enableEmoji = true
 copyright = "chaihuu"
 
 # 主内容区：docs 为文档中心
-mainSections = ["docs", "posts"]
+mainSections = ["docs"]
 
 # ============================================================
 # Markdown 与代码高亮
@@ -59,6 +59,13 @@ description = "柴胡的文档站 —— 以技术文档、知识沉淀、资源
 keywords = ["Hugo", "技术文档", "知识管理", "前端工程", "柴胡"]
 author_archive = false
 
+# 即时预取：悬停链接时预加载目标页，提升导航流畅度
+instant_page = true
+
+# 主题默认引用 favicon-32x32.png 等不存在的文件（404），关闭后在 font-head 中自行声明
+[params.app]
+no_favicon = true
+
 # taxonomy 配置
 [taxonomies]
 category = "categories"
@@ -74,6 +81,10 @@ link = "https://github.com/chaihuu"
 [params.theme]
 default = "auto"
 toggle = true
+
+# 自定义 head：霞鹜文楷 Light 分包字体 + 结构化数据
+[params.custom_partials]
+head = ["font-head.html", "structured-data.html"]
 
 # 首页信息
 [params.home]
@@ -113,14 +124,57 @@ use_built_in_filters = true
 sort_by = ""
 sort_order = "desc"
 
-# 文章元信息
-[params.page]
-readingTime = true
-wordCount = true
-toc = true
-tocDepth = 3
-repoURL = "https://github.com/chaihuu/chaihuu.github.io"
-editURL = true
+# 文章元信息（FixIt v1.0：params.page 已废弃，迁移到对应 params.*）
+[params.toc]
+enable = true
+keep_static = false
+auto = true
+position = "end"
+ordered = false
+start_level = 2
+end_level = 4
+
+# 结构化数据：发布者信息
+[params.seo.publisher]
+name = "柴胡的文档站"
+
+# Git 信息：启用「编辑此页 / 报告问题 / 查看源码」链接
+[params.git_info]
+repo = "https://github.com/chaihuu/chaihuu.github.io"
+branch = "main"
+dir = "content"
+
+# 顶栏公告条
+[params.announcement]
+enable = true
+text = "本站文档持续更新中 · 发现错误欢迎在 GitHub 反馈"
+link = "https://github.com/chaihuu/chaihuu.github.io/issues"
+link_text = "去反馈"
+
+# 面包屑导航（同时用于结构化数据 BreadcrumbList）
+[params.breadcrumb]
+enable = true
+sticky = false
+show_home = true
+separator = "/"
+capitalize = true
+
+# 阅读进度条（长文阅读）
+[params.reading_progress]
+enable = true
+start = "start"
+position = "top"
+height = "2px"
+
+# 相关阅读（长文阅读 / 信息丰富化）
+[params.related]
+enable = true
+count = 5
+position = ["footer"]
+
+# 分享按钮（文档站关闭社交分享）
+[params.share]
+enable = false
 
 # 代码复制
 [params.code]
@@ -141,6 +195,11 @@ enable = false
 name = "文档"
 url = "/docs/"
 weight = 10
+
+[[menus.main]]
+name = "Minecraft"
+url = "/docs/minecraft/"
+weight = 15
 
 [[menus.main]]
 name = "资源"

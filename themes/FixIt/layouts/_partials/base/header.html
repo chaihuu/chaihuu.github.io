@@ -69,6 +69,7 @@
           {{- end -}}
           <li class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}{{ with .Params.Class }} {{ . }}{{ end }}{{ if .HasChildren }} has-children{{ end }}">
             <a class="menu-link"
+              {{- if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} aria-current="page"{{ end }}
               {{- with $url }} href="{{ $url }}"{{ else }} href="javascript:void(0);"{{ end }}
               {{- with .Title }} title="{{ . }}"{{ end }}
               {{- if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end -}}
@@ -101,6 +102,7 @@
                   {{- end -}}
                   <li class="menu-item{{ if $.IsMenuCurrent `main` $v | or ($.HasMenuCurrent `main` $v) | or (eq $.RelPermalink $url) }} active{{ end }}{{ with $v.Params.Class }} {{ . }}{{ end }}">
                     <a class="menu-link"
+                      {{- if $.IsMenuCurrent `main` $v | or ($.HasMenuCurrent `main` $v) | or (eq $.RelPermalink $url) }} aria-current="page"{{ end }}
                       {{- with $url }} href="{{ $url }}"{{ else }} href="javascript:void(0);"{{ end }}
                       {{- with $v.Title }} title="{{ . }}"{{ end }}
                       {{- if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end -}}
@@ -247,6 +249,7 @@
               {{- $submenuLabel := T "header.submenu" (dict "Name" .Name) -}}
               <span class="nested-item">
                 <a class="menu-link"
+                  {{- if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} aria-current="page"{{ end }}
                   {{- with $url }} href="{{ $url }}"{{ else }} href="javascript:void(0);"{{ end }}
                   {{- with .Title }} title="{{ . }}"{{ end }}
                   {{- if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end -}}
@@ -277,6 +280,7 @@
                   {{- end -}}
                   <li class="menu-item{{ if $.IsMenuCurrent `main` $v | or ($.HasMenuCurrent `main` $v) | or (eq $.RelPermalink $url) }} active{{ end }}{{ with $v.Params.Class }} {{ . }}{{ end }}">
                     <a class="menu-link"
+                      {{- if $.IsMenuCurrent `main` $v | or ($.HasMenuCurrent `main` $v) | or (eq $.RelPermalink $url) }} aria-current="page"{{ end }}
                       {{- with $url }} href="{{ $url }}"{{ else }} href="javascript:void(0);"{{ end }}
                       {{- with $v.Title }} title="{{ . }}"{{ end }}
                       {{- if (urls.Parse $url).Host }}rel="noopener noreferrer" target="_blank"{{ end -}}
@@ -291,6 +295,7 @@
               </ul>
             {{- else -}}
               <a class="menu-link"
+                {{- if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} aria-current="page"{{ end }}
                 {{- with $url }} href="{{ $url }}"{{ else }} href="javascript:void(0);"{{ end }}
                 {{- with .Title }} title="{{ . }}"{{ end }}
                 {{- if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end -}}

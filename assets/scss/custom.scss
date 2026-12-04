@@ -1,107 +1,194 @@
 /* ============================================================
-   柴胡的文档站 - 自定义设计系统
-   参考 hugo建站方针.md 第八章：清晰、稳定、克制、统一
+   柴胡的文档站 - 黑白极客风 (Monochrome / Geek)
+   ------------------------------------------------------------
+   设计方向：技术 / 极客 · 黑白纯净 · 细线框 · 等宽点缀
+   实现方式：仅覆盖 FixIt 主题已有的 --fi-* CSS 变量，
+             不新增字体、图片、脚本或任何额外网络请求。
+   明暗模式：沿用主题的 light-dark() / color-scheme 机制，
+             切换按钮与系统深色模式照常工作。
    ============================================================ */
 
 :root {
-  --color-bg: #ffffff;
-  --color-bg-soft: #f8fafc;
-  --color-fg: #1f2937;
-  --color-muted: #64748b;
-  --color-border: #e5e7eb;
-  --color-primary: #4f46e5;
-  --color-primary-soft: #eef2ff;
-  --color-success: #16a34a;
-  --color-warning: #f59e0b;
-  --color-danger: #dc2626;
+  /* ---------- 1. 中性灰阶色板（无任何彩色） ----------
+     浅色：纯白底 + 近黑字；深色：近黑底 + 浅灰字 */
+  --g-bg:          light-dark(#ffffff, #0a0a0a);
+  --g-bg-soft:     light-dark(#f6f7f9, #141414);
+  --g-bg-code:     light-dark(#f4f4f5, #111111);
+  --g-fg:          light-dark(#18181b, #e4e4e7);
+  --g-fg-muted:    light-dark(#71717a, #a1a1aa);
+  /* WCAG AA：浅色下 #a1a1aa 仅 2.6:1，加深到 #767676（4.6:1） */
+  --g-fg-faint:    light-dark(#767676, #a1a1aa);
+  --g-border:      light-dark(#e4e4e7, #27272a);
+  --g-border-soft: light-dark(#f0f0f1, #1f1f22);
+  --g-invert-bg:   light-dark(#18181b, #fafafa);
+  --g-invert-fg:   light-dark(#ffffff, #0a0a0a);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* 代码语法灰阶：靠 字重 / 斜体 / 明度 区分，而非色相 */
+  --g-syn-strong: light-dark(#18181b, #fafafa);
+  --g-syn-base:   light-dark(#3f3f46, #e4e4e7);
+  --g-syn-medium: light-dark(#71717a, #d4d4d8);
+  --g-syn-muted:  light-dark(#a1a1aa, #71717a);
 
-  --content-width: 760px;
-  --sidebar-width: 280px;
-  --toc-width: 220px;
+  /* ---------- 2. 全局（FixIt 原生变量） ---------- */
+  --fi-global-background-color: var(--g-bg);
+  --fi-global-font-color: var(--g-fg);
+  --fi-global-font-secondary-color: var(--g-fg-muted);
+  --fi-global-font-tertiary-color: var(--g-fg-faint);
+  --fi-global-font-quaternary-color: var(--g-fg-faint);
+  --fi-global-link-color: var(--g-fg);
+  --fi-global-link-hover-color: var(--g-invert-bg);
+  --fi-global-border-color: var(--g-border);
+  --fi-global-border-color-light: var(--g-border-soft);
+  --fi-global-border-color-weight: var(--g-fg-faint);
+  --fi-global-border-radius: 2px; /* 锐利、克制的极客感 */
+
+  /* 正文：霞鹜文楷 Light（分包按需加载）；回退到系统无衬线 */
+  --fi-global-font-family: "LXGW WenKai Light", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 代码/等宽 UI：保持系统等宽字体，不加载中文字体，维持极客感与加载速度 */
+  --fi-code-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ---------- 3. 导航 / 顶栏 / 搜索 ---------- */
+  --fi-header-background-color: var(--g-bg);
+  --fi-menu-active-color: var(--g-invert-bg);
+  --fi-menu-border-color: var(--g-border);
+  --fi-search-background-color: var(--g-bg-soft);
+
+  /* ---------- 4. 选中 / 滚动条 ---------- */
+  --fi-selection-color: var(--g-invert-bg);
+  --fi-scrollbar-color: var(--g-fg-faint);
+  --fi-scrollbar-hover-color: var(--g-fg-muted);
+  --fi-scrollbar-thumb-color: var(--g-fg-faint);
+  --fi-scrollbar-thumb-hover-color: var(--g-fg-muted);
+
+  /* ---------- 5. 分页 ---------- */
+  --fi-pagination-link-color: var(--g-fg-muted);
+  --fi-pagination-link-hover-color: var(--g-invert-bg);
+
+  /* ---------- 6. 正文内容 ---------- */
+  --fi-single-link-color: var(--g-fg);
+  --fi-single-link-hover-color: var(--g-invert-bg);
+  --fi-table-background-color: var(--g-bg);
+  --fi-table-thead-color: var(--g-bg-soft);
+  --fi-table-border-color: var(--g-border);
+  --fi-blockquote-color: var(--g-fg-muted);
+  --fi-hr-active-color: var(--g-fg);
+
+  /* ---------- 7. 代码区块 ---------- */
+  --fi-code-color: var(--g-fg);
+  --fi-code-inline-background-color: light-dark(#ececee, #26262a);
+  --fi-code-block-background-color: var(--g-bg-code);
+  --fi-code-header-color: var(--g-fg-muted);
+  --fi-code-header-background-color: var(--g-bg-soft);
+  --fi-code-highlight-color: light-dark(#e8e8ea, #222226);
+  --fi-code-error-color: var(--g-fg);
+
+  /* ---------- 8. 语义色中性化（提示框 / 标签 / 按钮） ---------- */
+  --fi-primary: var(--g-fg);
+  --fi-secondary: var(--g-fg-muted);
+  --fi-success: light-dark(#3f3f46, #d4d4d8);
+  --fi-info: light-dark(#52525b, #c4c4c8);
+  --fi-warning: light-dark(#71717a, #a1a1aa);
+  --fi-danger: light-dark(#18181b, #fafafa);
 }
 
-[data-theme="dark"],
-html[data-theme="dark"] {
-  --color-bg: #0d1117;
-  --color-bg-soft: #161b22;
-  --color-fg: #e6edf3;
-  --color-muted: #8b949e;
-  --color-border: #30363d;
-  --color-primary: #818cf8;
-  --color-primary-soft: #1e1b4b;
+/* ============================================================
+   极客风细节规则（全部为纯 CSS，无额外资源）
+   ============================================================ */
+
+/* 链接：细下划线 + 反色悬停（文档站的可读性优先） */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-/* 正文排版 */
-.doc-content,
-.prose {
-  font-size: 16.5px;
-  line-height: 1.8;
-  max-width: var(--content-width);
+/* 选中文本：反色，终端选区感 */
+::selection {
+  background: var(--g-invert-bg);
+  color: var(--g-invert-fg);
 }
 
-.doc-content h2,
-.prose h2 {
-  margin-top: 2.4rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid var(--color-border);
+/* 导航菜单：等宽小字，字距略开，像终端标签 */
+.menu-item,
+.nav-main,
+.search-trigger,
+.fixed-button {
+  font-family: var(--fi-code-font-family);
 }
 
-.doc-content p,
-.prose p {
-  margin: 1rem 0;
+/* 清晰的焦点样式：黑白双色描边 */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--g-fg);
+  outline-offset: 2px;
 }
 
-.doc-content code,
-.prose code {
-  font-size: 0.92em;
-}
-
-.doc-content img,
-.prose img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-}
-
-/* 首页入口卡片 */
-.doc-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
-}
-
+/* 卡片：细线框、直角、悬停反色 */
 .doc-card {
-  display: block;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-soft);
-  text-decoration: none;
-  color: var(--color-fg);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  border: 1px solid var(--g-border);
+  border-radius: var(--fi-global-border-radius);
+  background: var(--g-bg);
+  color: var(--g-fg);
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .doc-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-primary);
+  transform: none;
+  background: var(--g-invert-bg);
+  color: var(--g-invert-fg);
+  border-color: var(--g-invert-bg);
+}
+
+.doc-card:hover .doc-card-title,
+.doc-card:hover .doc-card-desc {
+  color: inherit;
 }
 
 .doc-card .doc-card-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
+  color: var(--g-fg);
+  font-family: var(--fi-code-font-family);
+  font-weight: 700;
 }
 
 .doc-card .doc-card-desc {
-  font-size: 0.92rem;
-  color: var(--color-muted);
-  line-height: 1.6;
+  color: var(--g-fg-muted);
+}
+
+/* 正文排版（FixIt 内容区类名为 .content；原 .doc-content/.prose 选择器从未命中）
+   长文阅读：舒适字号 + 1.8 行高 + 限制行宽（每行约 36-40 个汉字） */
+.single .content {
+  font-size: 16.5px;
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+.single .content h2 {
+  margin-top: 2.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--g-border);
+}
+
+.single .content p {
+  margin: 1rem 0;
+}
+
+.single .content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--g-border);
+  border-radius: var(--fi-global-border-radius);
+}
+
+/* 段落与列表的呼吸感（长文阅读） */
+.single .content li + li {
+  margin-top: 0.35rem;
+}
+
+.single .content blockquote {
+  margin: 1.25rem 0;
+  padding-inline-start: 1rem;
 }
 
 /* 跳转到主要内容 */
@@ -110,10 +197,10 @@ html[data-theme="dark"] {
   left: -9999px;
   top: 0;
   padding: 0.6rem 1rem;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--g-invert-bg);
+  color: var(--g-invert-fg);
   z-index: 1000;
-  border-radius: var(--radius-sm);
+  border-radius: var(--fi-global-border-radius);
 }
 
 .skip-link:focus {
@@ -121,11 +208,109 @@ html[data-theme="dark"] {
   top: 1rem;
 }
 
-/* 无障碍：清晰的焦点样式 */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+/* skip-link 的目标：聚焦时不显示多余轮廓，但保持可聚焦（a11y） */
+#main:focus {
+  outline: none;
+}
+
+/* ============================================================
+   顶栏公告条
+   ============================================================ */
+.announcement-bar {
+  border-bottom: 1px solid var(--g-border);
+  background: var(--g-bg-soft);
+  font-size: 0.875rem;
+  color: var(--g-fg-muted);
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  max-width: var(--fi-content-width, 1200px);
+  margin: 0 auto;
+}
+
+.announcement-text {
+  margin: 0;
+  text-align: center;
+}
+
+.announcement-text a {
+  margin-inline-start: 0.5rem;
+  text-decoration: underline;
+}
+
+.announcement-close {
+  min-width: 24px;   /* WCAG 2.5.8 (AA): 触控目标不小于 24x24 */
+  min-height: 24px;
+  border: 1px solid var(--g-border);
+  border-radius: var(--fi-global-border-radius);
+  background: transparent;
+  color: var(--g-fg-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.announcement-close:hover {
+  background: var(--g-invert-bg);
+  color: var(--g-invert-fg);
+  border-color: var(--g-invert-bg);
+}
+
+/* ============================================================
+   文章元信息徽章（difficulty / status）
+   ============================================================ */
+.doc-badge {
+  display: inline-block;
+  padding: 0.05em 0.55em;
+  border: 1px solid var(--g-border);
+  border-radius: var(--fi-global-border-radius);
+  background: var(--g-bg-soft);
+  color: var(--g-fg-muted);
+  font-family: var(--fi-code-font-family);
+  font-size: 0.75em;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.doc-badge-difficulty[data-level="beginner"] {
+  border-color: var(--g-fg-faint);
+}
+
+.doc-badge-difficulty[data-level="advanced"],
+.doc-badge-status[data-status="draft"] {
+  background: var(--g-invert-bg);
+  color: var(--g-invert-fg);
+  border-color: var(--g-invert-bg);
+}
+
+/* ------------------------------------------------------------
+   代码语法高亮中性化
+   主题把 chroma 颜色硬编码在 .single .highlight .chroma 下，
+   且暗色规则带 [data-theme-mode] 前缀，故此处用 !important +
+   light-dark() 覆盖，使明暗两套都随 color-scheme 自动切换。
+   ------------------------------------------------------------ */
+.single .highlight .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .nc, .no, .nd, .ne, .nl, .nn, .ni, .nf, .fm, .err) {
+  color: var(--g-syn-strong) !important;
+  font-weight: 700;
+}
+
+.single .highlight .chroma :is(.n, .nx, .nv, .bp, .vc, .vg, .vi, .vm, .py, .o, .ow, .p) {
+  color: var(--g-syn-base) !important;
+}
+
+.single .highlight .chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .m, .mb, .mf, .mi, .mo, .mh, .il, .l, .ld) {
+  color: var(--g-syn-medium) !important;
+}
+
+.single .highlight .chroma :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs, .dl, .w, .g, .gd, .ge, .gh, .gi, .gl, .go, .gp, .gr, .gs, .gt, .gu) {
+  color: var(--g-syn-muted) !important;
+  font-style: italic;
 }
 
 /* 减少动效 */

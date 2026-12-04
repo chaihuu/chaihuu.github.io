@@ -5,7 +5,7 @@ date: 2026-12-04
 lastmod: 2026-12-04
 weight: 20
 type: docs
-tags: ["搜索", "Pagefind"]
+tags: ["search", "Pagefind"]
 difficulty: "intermediate"
 status: "stable"
 toc: true

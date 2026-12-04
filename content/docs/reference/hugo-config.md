@@ -5,7 +5,7 @@ date: 2026-12-04
 lastmod: 2026-12-04
 weight: 30
 type: docs
-tags: ["参考", "Hugo"]
+tags: ["reference", "Hugo"]
 difficulty: "beginner"
 status: "stable"
 toc: true

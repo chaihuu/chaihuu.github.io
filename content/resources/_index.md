@@ -20,3 +20,13 @@ weight: 20
 
 - [MDN Web Docs](https://developer.mozilla.org/) —— Web 技术权威参考
 - [Hugo 文档](https://gohugo.io/documentation/) —— Hugo 官方手册
+
+### Minecraft Paper 插件
+
+面向玩家的整理与使用教程见 [Minecraft Paper 服务器插件指南](/docs/minecraft/)。
+
+- [Paper 文档](https://docs.papermc.io/) —— 服务端核心官方文档
+- [LuckPerms](https://luckperms.net/) —— 权限组
+- [EssentialsX](https://essentialsx.net/) —— 家园、传送等基础命令
+- [Hangar](https://hangar.papermc.io/) —— Paper 官方插件仓库
+- [Modrinth](https://modrinth.com/plugins) —— 插件下载与版本说明

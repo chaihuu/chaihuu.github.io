@@ -5,7 +5,7 @@ date: 2026-12-04
 lastmod: 2026-12-04
 weight: 30
 type: docs
-tags: ["部署", "GitHub Pages"]
+tags: ["deployment", "GitHub Pages"]
 difficulty: "intermediate"
 status: "stable"
 toc: true
