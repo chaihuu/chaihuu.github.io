@@ -1,0 +1,9 @@
+# 构建产物（由 Actions 重新生成）
+/public/
+/resources/_gen/
+/hugo_stats.json
+/.hugo_build.lock
+
+# 系统文件
+.DS_Store
+Thumbs.db
