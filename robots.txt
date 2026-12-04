@@ -98,4 +98,4 @@ Disallow: /
 
 # Claudebot by Anthropic
 User-agent: ClaudeBot
-Disallow: /Sitemap: https://chaihuu.github.io/sitemap.xml
+Disallow: /Sitemap: https://blue-sky.eu.org/sitemap.xml
