@@ -1,10 +1,11 @@
 ---
-title: {{ replace .File.ContentBaseName "-" " " | title }}
+title: "{{ replace .Name "-" " " | title }}"
+description: ""
 date: {{ .Date }}
 lastmod: {{ .Date }}
-description: "文章简介"
-cover: false
-tags: [标签1, 标签2]
-categories: ['分类']
+weight: 50
+tags: []
+categories: []
 draft: false
+toc: true
 ---

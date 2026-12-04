@@ -1,0 +1,10 @@
+links:
+  - name: "Hugo 官网"
+    url: "https://gohugo.io/"
+    desc: "静态站点生成器官方文档"
+  - name: "FixIt 主题"
+    url: "https://fixit.lruihao.cn/"
+    desc: "本站点使用的 Hugo 主题"
+  - name: "Pagefind"
+    url: "https://pagefind.app/"
+    desc: "静态站点全文搜索方案"

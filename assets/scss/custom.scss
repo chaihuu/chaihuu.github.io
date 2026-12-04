@@ -1,0 +1,138 @@
+/* ============================================================
+   柴胡的文档站 - 自定义设计系统
+   参考 hugo建站方针.md 第八章：清晰、稳定、克制、统一
+   ============================================================ */
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-soft: #f8fafc;
+  --color-fg: #1f2937;
+  --color-muted: #64748b;
+  --color-border: #e5e7eb;
+  --color-primary: #4f46e5;
+  --color-primary-soft: #eef2ff;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --content-width: 760px;
+  --sidebar-width: 280px;
+  --toc-width: 220px;
+}
+
+[data-theme="dark"],
+html[data-theme="dark"] {
+  --color-bg: #0d1117;
+  --color-bg-soft: #161b22;
+  --color-fg: #e6edf3;
+  --color-muted: #8b949e;
+  --color-border: #30363d;
+  --color-primary: #818cf8;
+  --color-primary-soft: #1e1b4b;
+}
+
+/* 正文排版 */
+.doc-content,
+.prose {
+  font-size: 16.5px;
+  line-height: 1.8;
+  max-width: var(--content-width);
+}
+
+.doc-content h2,
+.prose h2 {
+  margin-top: 2.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.doc-content p,
+.prose p {
+  margin: 1rem 0;
+}
+
+.doc-content code,
+.prose code {
+  font-size: 0.92em;
+}
+
+.doc-content img,
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+/* 首页入口卡片 */
+.doc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.doc-card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-soft);
+  text-decoration: none;
+  color: var(--color-fg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.doc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.doc-card .doc-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.doc-card .doc-card-desc {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* 跳转到主要内容 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.6rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  z-index: 1000;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* 无障碍：清晰的焦点样式 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

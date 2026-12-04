@@ -1,0 +1,5 @@
+versions:
+  - name: latest
+    title: "最新版"
+    url: /docs/
+    current: true
